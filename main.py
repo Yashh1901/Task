@@ -147,6 +147,7 @@ def main() -> None:
                     "company": company_name,
                     "industry": raw_company.get("industry", ""),
                     "website": raw_company.get("website", ""),
+                    "linkedin_url": raw_company.get("linkedin_url", ""),
                     "segment": research.get("segment", "SMB"),
                     "segment_reason": research.get("segment_reason", ""),
                     "use_case": research.get("use_case", ""),

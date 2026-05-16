@@ -67,6 +67,9 @@ def _company_card(record: dict) -> str:
     pain_html = "".join(f"<li>{_escape(p)}</li>" for p in pain_points)
     contacts_html = "".join(_contact_card(c) for c in contacts)
 
+    company_linkedin = record.get("linkedin_url", "")
+    company_linkedin_html = f'<a href="{_escape(company_linkedin)}" target="_blank" class="website-link">🔗 LinkedIn</a>' if company_linkedin else ""
+
     return f"""
 <div class="company-card">
   <div class="card-header">
@@ -78,6 +81,7 @@ def _company_card(record: dict) -> str:
       <span class="segment-badge {badge_class}">{segment}</span>
       <span class="pipeline-value">💰 {pipeline_value}</span>
       <a href="https://{record.get('website','')}" target="_blank" class="website-link">🌐 {website}</a>
+      {company_linkedin_html}
     </div>
     <p class="segment-reason"><em>{segment_reason}</em></p>
   </div>
